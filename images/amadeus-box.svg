@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5a3e2b"/>
+      <stop offset="100%" stop-color="#2c1810"/>
+    </radialGradient>
+    <linearGradient id="boxTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c4944a"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+    <linearGradient id="boxFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a07830"/>
+      <stop offset="100%" stop-color="#6b4f1a"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b6914"/>
+      <stop offset="100%" stop-color="#5a4510"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  <!-- Background -->
+  <rect width="128" height="128" rx="16" fill="url(#bg)"/>
+  <!-- Box with isometric perspective -->
+  <g filter="url(#shadow)" transform="translate(64,68)">
+    <!-- Top face -->
+    <polygon points="0,-30 -35,-15 0,0 35,-15" fill="url(#boxTop)" stroke="#d4a84a" stroke-width="1"/>
+    <!-- Left face -->
+    <polygon points="-35,-15 0,0 0,30 -35,15" fill="url(#boxFront)" stroke="#d4a84a" stroke-width="1"/>
+    <!-- Right face -->
+    <polygon points="0,0 35,-15 35,15 0,30" fill="url(#boxSide)" stroke="#d4a84a" stroke-width="1"/>
+    <!-- Star sparkle -->
+    <g filter="url(#glow)">
+      <polygon points="0,-22 2,-18 6,-18 3,-15 4,-11 0,-13 -4,-11 -3,-15 -6,-18 -2,-18" fill="#ffe066"/>
+    </g>
+  </g>
+</svg>

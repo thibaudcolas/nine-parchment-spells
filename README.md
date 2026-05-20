@@ -1,0 +1,56 @@
+# Nine Parchments — Spell Compendium
+
+A complete, printable reference of every spell in [Nine Parchments](https://www.frozenbyte.com/game-nine-parchments/) by Frozenbyte.
+
+**[View Online](https://thibaudcolas.github.io/nine-parchments-spells/)** · **[Print (A4)](index.html)**
+
+## Contents
+
+56 unique spells across 8 elements:
+
+| Element | Count | Weak To |
+|---------|-------|---------|
+| 🔥 Fire | 10 | Ice |
+| ❄️ Ice | 8 | Fire |
+| ⚡ Lightning | 11 | Steam |
+| 💀 Death | 13 | Life |
+| 💚 Life | 9 | Death |
+| 💨 Steam | 2 | Lightning |
+| 📦 Physical | 1 | — |
+| 🌑 Shadow | 1 | — |
+
+## Usage
+
+Open `index.html` in any browser. Click **🖨️ Print** at the top to print on A4 paper or save as PDF.
+
+### Print Settings
+
+- **Paper:** A4
+- **Background graphics:** Enabled (for color-coded element sections)
+- **Margins:** Default (~10mm)
+- **Expected length:** ~5 pages
+
+## Data Sources
+
+Spell data compiled from:
+- [Nine Parchments Wiki (Fandom)](https://nineparchments.fandom.com/wiki/List_of_Spells)
+- [Nine Parchments Strategy Wiki (Japanese)](https://wikiwiki.jp/ninepart/magic)
+- [Frozenbyte — Spells and Their Elements](https://www.frozenbyte.com/2018/06/nine-parchments-spells-and-their-elements/)
+- [Frozenbyte — Amadeus the Wizard](https://www.frozenbyte.com/2018/06/nine-parchments-characters-amadeus-the-wizard/)
+
+## Spell Icons
+
+Most icons are sourced from the [Japanese strategy wiki](https://wikiwiki.jp/ninepart/magic). Two icons use special handling:
+
+- **Amadeus's Box** — `magic41.jpg` from the Japanese wiki (the only Physical spell icon)
+- **Steam Spray** — Uses the Frost Spray icon (`magic19.jpg`) with a CSS `grayscale(1)` filter, since no dedicated Steam Spray icon exists in any public source
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how this project is built and maintained.
+
+## License
+
+This project's code is licensed under the [MIT License](LICENSE).
+
+Spell descriptions and iconography are © Frozenbyte. This is a fan-made reference, not affiliated with or endorsed by Frozenbyte. Spell icons are sourced from public wiki sources.

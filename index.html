@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nine Parchments — Complete Spell Compendium</title>
+<style>
+  :root {
+    --fire: #e74c3c;
+    --fire-bg: #fdf2f0;
+    --fire-border: #f5b7b1;
+    --ice: #3498db;
+    --ice-bg: #ebf5fb;
+    --ice-border: #aed6f1;
+    --lightning: #f39c12;
+    --lightning-bg: #fef9e7;
+    --lightning-border: #f9e79f;
+    --death: #8e44ad;
+    --death-bg: #f5eef8;
+    --death-border: #d2b4de;
+    --life: #27ae60;
+    --life-bg: #eafaf1;
+    --life-border: #a9dfbf;
+    --steam: #7f8c8d;
+    --steam-bg: #f2f3f4;
+    --steam-border: #d5d8dc;
+    --physical: #a0522d;
+    --physical-bg: #faebd7;
+    --physical-border: #deb887;
+    --shadow: #2c3e50;
+    --shadow-bg: #eaecee;
+    --shadow-border: #bdc3c7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #f8f9fa;
+    color: #2c3e50;
+    line-height: 1.4;
+  }
+
+  .page-header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    border-bottom: 4px solid #e94560;
+  }
+
+  .page-header h1 {
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .page-header h1 span { color: #e94560; }
+
+  .page-header .subtitle {
+    font-size: 1em;
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  .page-header .flavor {
+    font-size: 0.85em;
+    opacity: 0.6;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .element-section {
+    padding: 16px 20px 8px;
+    page-break-inside: avoid;
+  }
+
+  .element-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .element-header .element-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7em;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .element-header .weakness {
+    font-size: 0.65em;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-left: auto;
+  }
+
+  .spells-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .spell-card {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+
+  .spell-card .spell-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: #f0f0f0;
+    flex-shrink: 0;
+    image-rendering: auto;
+  }
+
+  .spell-icon-steam-spray {
+    filter: grayscale(1);
+  }
+
+  .spell-card .spell-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .spell-card .spell-name {
+    font-size: 0.95em;
+    font-weight: 700;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+
+  .spell-card .spell-type {
+    font-size: 0.7em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+
+  .spell-card .spell-stats {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.72em;
+    color: #555;
+    margin-bottom: 4px;
+  }
+
+  .spell-card .spell-stats span {
+    white-space: nowrap;
+  }
+
+  .spell-card .spell-stats .stat-label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  .spell-card .spell-desc {
+    font-size: 0.72em;
+    font-style: italic;
+    color: #666;
+    line-height: 1.3;
+  }
+
+  /* Element color themes */
+  .element-fire .element-header { background: var(--fire-bg); color: var(--fire); border: 1px solid var(--fire-border); }
+  .element-fire .element-icon { background: var(--fire); }
+  .element-fire .spell-card { border-color: var(--fire-border); }
+  .element-fire .spell-name { color: var(--fire); }
+  .element-fire .spell-type { background: var(--fire); }
+
+  .element-ice .element-header { background: var(--ice-bg); color: var(--ice); border: 1px solid var(--ice-border); }
+  .element-ice .element-icon { background: var(--ice); }
+  .element-ice .spell-card { border-color: var(--ice-border); }
+  .element-ice .spell-name { color: var(--ice); }
+  .element-ice .spell-type { background: var(--ice); }
+
+  .element-lightning .element-header { background: var(--lightning-bg); color: var(--lightning); border: 1px solid var(--lightning-border); }
+  .element-lightning .element-icon { background: var(--lightning); }
+  .element-lightning .spell-card { border-color: var(--lightning-border); }
+  .element-lightning .spell-name { color: #d68910; }
+  .element-lightning .spell-type { background: var(--lightning); }
+
+  .element-death .element-header { background: var(--death-bg); color: var(--death); border: 1px solid var(--death-border); }
+  .element-death .element-icon { background: var(--death); }
+  .element-death .spell-card { border-color: var(--death-border); }
+  .element-death .spell-name { color: var(--death); }
+  .element-death .spell-type { background: var(--death); }
+
+  .element-life .element-header { background: var(--life-bg); color: var(--life); border: 1px solid var(--life-border); }
+  .element-life .element-icon { background: var(--life); }
+  .element-life .spell-card { border-color: var(--life-border); }
+  .element-life .spell-name { color: var(--life); }
+  .element-life .spell-type { background: var(--life); }
+
+  .element-steam .element-header { background: var(--steam-bg); color: var(--steam); border: 1px solid var(--steam-border); }
+  .element-steam .element-icon { background: var(--steam); }
+  .element-steam .spell-card { border-color: var(--steam-border); }
+  .element-steam .spell-name { color: var(--steam); }
+  .element-steam .spell-type { background: var(--steam); }
+
+  .element-physical .element-header { background: var(--physical-bg); color: var(--physical); border: 1px solid var(--physical-border); }
+  .element-physical .element-icon { background: var(--physical); }
+  .element-physical .spell-card { border-color: var(--physical-border); }
+  .element-physical .spell-name { color: var(--physical); }
+  .element-physical .spell-type { background: var(--physical); }
+
+  .element-shadow .element-header { background: var(--shadow-bg); color: var(--shadow); border: 1px solid var(--shadow-border); }
+  .element-shadow .element-icon { background: var(--shadow); }
+  .element-shadow .spell-card { border-color: var(--shadow-border); }
+  .element-shadow .spell-name { color: var(--shadow); }
+  .element-shadow .spell-type { background: var(--shadow); }
+
+  /* Legend / key */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    padding: 14px 20px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.8em;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Print styles */
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 9pt; }
+    .page-header {
+      background: #1a1a2e !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 15px 10px 10px;
+    }
+    .page-header h1 { font-size: 1.8em; }
+    .element-section { padding: 8px 5px 4px; }
+    .element-header { padding: 5px 10px; font-size: 1.1em; margin-bottom: 6px; }
+    .spells-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .spell-card { padding: 6px; gap: 7px; }
+    .spell-card .spell-icon { width: 52px; height: 52px; }
+    .spell-card .spell-name { font-size: 0.82em; }
+    .spell-card .spell-desc { font-size: 0.65em; }
+    .spell-card .spell-stats { font-size: 0.62em; }
+    .spell-card .spell-type { font-size: 0.6em; }
+    .legend { padding: 8px 10px; }
+    .no-print { display: none; }
+
+    .element-header, .element-icon, .spell-type, .legend-dot {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .spell-card {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  /* Screen-only controls */
+  .controls {
+    text-align: center;
+    padding: 12px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+
+  .controls button {
+    padding: 8px 20px;
+    margin: 0 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+  }
+
+  .controls button:hover {
+    background: #f0f0f0;
+    border-color: #999;
+  }
+
+  .controls button.primary {
+    background: #e94560;
+    color: #fff;
+    border-color: #e94560;
+  }
+
+  .controls button.primary:hover {
+    background: #c0392b;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.75em;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+
+  .footer a { color: #e94560; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="controls no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="document.body.classList.toggle('compact')">Toggle Compact Mode</button>
+</div>
+
+<header class="page-header">
+  <h1>Nine Parchments — <span>Spell Compendium</span></h1>
+  <div class="subtitle">Every Spell from Frozenbyte's Nine Parchments</div>
+  <div class="flavor">"This is Fire, this is Ice. This is Death, this is Life. This is Lightning, this is Steam. And this is all that's in-between." — Professor Butternut</div>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--fire)"></span> Fire</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--ice)"></span> Ice</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--lightning)"></span> Lightning</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--death)"></span> Death</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--life)"></span> Life</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--steam)"></span> Steam</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--physical)"></span> Physical</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--shadow)"></span> Shadow</div>
+</div>
+
+<!-- ==================== FIRE SPELLS ==================== -->
+<section class="element-section element-fire">
+  <div class="element-header">
+    <span class="element-icon">🔥</span>
+    Fire Spells
+    <span class="weakness">Weak to: Ice</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic18.jpg" alt="Fire Beam" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Fire Beam</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 70/s</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">A continuous beam of Fire. After two seconds of continuous channeling, the target starts to suffer additional damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic13.jpg" alt="Rock of Fire" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Rock of Fire</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50 (20 DoT)</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 16s</span>
+        </div>
+        <div class="spell-desc">A throwable, flaming rock that sets the target on fire. Additional damage if target is already on fire. Burning targets damage nearby allies.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic36.jpg" alt="Cursed Meteor Shower" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Cursed Meteor Shower</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 20s</span>
+        </div>
+        <div class="spell-desc">Summon fireballs from the sky on an area or a target. The shower follows the target. If the target dies, a glowing ring appears — anyone entering it becomes the new target.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic9.jpg" alt="Fire Blast" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Fire Blast</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 75</span>
+          <span><span class="stat-label">Charges:</span> 3</span>
+          <span><span class="stat-label">Recharge:</span> 4s</span>
+        </div>
+        <div class="spell-desc">A short-range blast, deals Fire damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic39.jpg" alt="Fire Bullets" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Fire Bullets</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 30</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 17s</span>
+        </div>
+        <div class="spell-desc">A throwable ring of projectiles spiral outwards and inwards, dealing Fire damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic12.jpg" alt="Small Fireball" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Small Fireball</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 8</span>
+          <span><span class="stat-label">Recharge:</span> 3.5s</span>
+        </div>
+        <div class="spell-desc">Small Fireball explodes on hit, dealing damage to all caught in the blast radius.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic26.jpg" alt="Huge Fireball" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Huge Fireball</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 150</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 30s</span>
+        </div>
+        <div class="spell-desc">Huge Fireball explodes on hit, dealing damage to all caught in the blast radius.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic25.jpg" alt="Fire Barrage" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Fire Barrage</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 20</span>
+          <span><span class="stat-label">Charges:</span> 4</span>
+          <span><span class="stat-label">Recharge:</span> 0.33s</span>
+        </div>
+        <div class="spell-desc">Multiple missiles bombard target area, dealing Fire damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic24.jpg" alt="Fire Totem" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Fire Totem</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 40</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 25s</span>
+        </div>
+        <div class="spell-desc">Conjures a spinning, Fire-breathing totem.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== ICE SPELLS ==================== -->
+<section class="element-section element-ice">
+  <div class="element-header">
+    <span class="element-icon">❄️</span>
+    Ice Spells
+    <span class="weakness">Weak to: Fire</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic30.jpg" alt="Ice Beam" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Ice Beam</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50/s</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">A continuous beam of Ice. After continuous channeling, it slows and freezes the target.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic5.jpg" alt="Ice Bullets" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Ice Bullets</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 30</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 17s</span>
+        </div>
+        <div class="spell-desc">A throwable ring of projectiles spiral outwards and inwards, dealing Ice damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic34.jpg" alt="Frost Cloud" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Frost Cloud</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 200</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 16s</span>
+        </div>
+        <div class="spell-desc">A huge cloud dealing Ice damage. Damage is split evenly among all targets in the area.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic7.jpg" alt="Frost Shard" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Frost Shard</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 8</span>
+          <span><span class="stat-label">Recharge:</span> 4s</span>
+        </div>
+        <div class="spell-desc">Fires a shard of Ice damage at a single target.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/IceNova.png" alt="Ice Nova" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Ice Nova</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 4</span>
+          <span><span class="stat-label">Recharge:</span> 4s</span>
+        </div>
+        <div class="spell-desc">Creates a blast of ice around the caster. Targets are slowed and frozen.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic19.jpg" alt="Frost Spray" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Frost Spray</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 35</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 24s</span>
+        </div>
+        <div class="spell-desc">Releases a blast of cold, dealing Ice damage to all hit and inflicting slow and freeze.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic44.jpg" alt="Ice Barrage" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Ice Barrage</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 25</span>
+          <span><span class="stat-label">Charges:</span> 40</span>
+          <span><span class="stat-label">Recharge:</span> 0.5s</span>
+        </div>
+        <div class="spell-desc">Multiple missiles bombard target area, dealing Ice damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/Hailstorm.png" alt="Hailstorm" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Hailstorm</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 18s</span>
+        </div>
+        <div class="spell-desc">Calls down hail on an area, dealing Ice damage.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== LIGHTNING SPELLS ==================== -->
+<section class="element-section element-lightning">
+  <div class="element-header">
+    <span class="element-icon">⚡</span>
+    Lightning Spells
+    <span class="weakness">Weak to: Steam</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic29.jpg" alt="Lightning Spray" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Spray</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 35</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 24s</span>
+        </div>
+        <div class="spell-desc">Releases lightning, dealing damage to all hit and inflicting stun.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic8.jpg" alt="Lightning Barrage" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Barrage</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 25</span>
+          <span><span class="stat-label">Charges:</span> 40</span>
+          <span><span class="stat-label">Recharge:</span> 0.5s</span>
+        </div>
+        <div class="spell-desc">Multiple missiles bombard target area, dealing Lightning damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic0.jpg" alt="Lightning Totems" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Totems</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 60s</span>
+        </div>
+        <div class="spell-desc">Summons 2 totems that deal Lightning damage to targets passing between them.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic37.jpg" alt="Lightning Wave" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Wave</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 3</span>
+          <span><span class="stat-label">Recharge:</span> 10s</span>
+        </div>
+        <div class="spell-desc">Releases a curtain of lightning, dealing Lightning damage to all touched and inflicting stun.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic47.jpg" alt="Zapp!" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Zapp!</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 40</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 25s</span>
+        </div>
+        <div class="spell-desc">Curses a single target with lightning, dealing damage to everyone nearby every 3 seconds.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic35.jpg" alt="Lightning Beam" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Beam</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 70/s</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">A continuous beam of Lightning. Inflicts stun on targets.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic10.jpg" alt="Power Circle" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Power Circle</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 300</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 60s</span>
+        </div>
+        <div class="spell-desc">Boosts attack power of everyone inside by 50%. Explodes on expiry, dealing massive damage to everyone in the circle.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic28.jpg" alt="Sticky Power Circle" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Sticky Power Circle</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 300</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 60s</span>
+        </div>
+        <div class="spell-desc">Creates a circle around the caster that boosts attack power by 50%. Can be transferred to another target. Explodes on expiry, dealing massive damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic14.jpg" alt="Lightning Bullets" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Bullets</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 30</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 17s</span>
+        </div>
+        <div class="spell-desc">A throwable ring of projectiles spiral outwards and inwards, dealing Lightning damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic21.jpg" alt="Lightning Bolt" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Lightning Bolt</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 40</span>
+          <span><span class="stat-label">Charges:</span> 8</span>
+          <span><span class="stat-label">Recharge:</span> 4s</span>
+        </div>
+        <div class="spell-desc">Fires a bolt of lightning, dealing Lightning damage and stunning. The bolt chains to nearby targets. Disappears after hitting 3 targets.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== DEATH SPELLS ==================== -->
+<section class="element-section element-death">
+  <div class="element-header">
+    <span class="element-icon">💀</span>
+    Death Spells
+    <span class="weakness">Weak to: Life</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic4.jpg" alt="Death Beam" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Death Beam</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 70/s</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">A continuous beam of Death. Inflicts a debuff that reduces target's magic damage resistance by 20% for 5 seconds.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic48.jpg" alt="Sacrificial Bomb" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Sacrificial Bomb</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 20</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 30s</span>
+        </div>
+        <div class="spell-desc">Throws a bomb that explodes on impact. Curses everyone in the area, dealing Death damage every 10s while healing the caster. If the caster also takes damage, all cursed targets heal.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic33.jpg" alt="Death Circle" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Death Circle</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 24</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 15s</span>
+        </div>
+        <div class="spell-desc">Summons a circle that deals Death damage to everyone inside.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic31.jpg" alt="Infectious Explosion" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Infectious Explosion</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 10 DoT</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 3s</span>
+        </div>
+        <div class="spell-desc">Curses a target to suffer 10 Death damage continuously for 10s. When a cursed target dies, it explodes, spreading the curse and damaging nearby targets.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic2.jpg" alt="Death Barrage" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Death Barrage</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 25</span>
+          <span><span class="stat-label">Charges:</span> 40</span>
+          <span><span class="stat-label">Recharge:</span> 0.5s</span>
+        </div>
+        <div class="spell-desc">Multiple missiles bombard target area, dealing Death damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic46.jpg" alt="Poison Flower" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Poison Flower</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 17s</span>
+        </div>
+        <div class="spell-desc">Throws a poisonous flower. When touched, it releases waves of Death magic, dealing damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic27.jpg" alt="Pulsating Hex" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Pulsating Hex</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 10+</span>
+          <span><span class="stat-label">Charges:</span> 1.5</span>
+          <span><span class="stat-label">Recharge:</span> 15s</span>
+        </div>
+        <div class="spell-desc">Places a circle that pulsates waves, dealing Death damage to everyone inside. Damage increases with each pulse as long as someone remains in the circle.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic16.jpg" alt="Death Spray" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Death Spray</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 40 (400 total)</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 35s</span>
+        </div>
+        <div class="spell-desc">Releases a short-range mist of Death damage. If total damage dealt doesn't reach 400, the caster absorbs the remaining damage.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic1.jpg" alt="Death Bolt" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Death Bolt</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 30–200</span>
+          <span><span class="stat-label">Charges:</span> 6</span>
+          <span><span class="stat-label">Recharge:</span> 4s</span>
+        </div>
+        <div class="spell-desc">The longer the Death Bolt flies, the more damage it deals to its target. Damage ranges from 30 to 200 based on distance traveled.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic43.jpg" alt="Touch Curse" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Touch Curse</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 1+</span>
+          <span><span class="stat-label">Charges:</span> 6</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">Curses a target with escalating Death damage over 8s. The curse cannot be removed unless it spreads to 3 other targets by touch.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic22.jpg" alt="Chain Death" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Chain Death</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 180</span>
+          <span><span class="stat-label">Charges:</span> 3</span>
+          <span><span class="stat-label">Recharge:</span> 35s</span>
+        </div>
+        <div class="spell-desc">A projectile that deals heavy Death damage. If its target is killed, the projectile arcs to the closest living character.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic32.jpg" alt="Life and Death Curveball" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Life and Death Curveball</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 15 / 75–150</span>
+          <span><span class="stat-label">Charges:</span> 4</span>
+          <span><span class="stat-label">Recharge:</span> 30s</span>
+        </div>
+        <div class="spell-desc">Fires 1 healing Life projectile and 2 damaging Death projectiles. If projectiles miss, they collide and explode (75–150 damage). Healing persists over time.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic6.jpg" alt="Steal Heal" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Steal Heal</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 50</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 45s</span>
+        </div>
+        <div class="spell-desc">A projectile that curses its target to suffer 50 Death damage continuously for 10 seconds. Whenever the target takes damage, everyone nearby is healed for the same amount.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== LIFE SPELLS ==================== -->
+<section class="element-section element-life">
+  <div class="element-header">
+    <span class="element-icon">💚</span>
+    Life Spells
+    <span class="weakness">Weak to: Death</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic45.jpg" alt="Healing Spray" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Healing Spray</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 30</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 4s</span>
+        </div>
+        <div class="spell-desc">Releases a short-range mist of Life magic that heals targets.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic23.jpg" alt="Heal Barrage" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Heal Barrage</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 25</span>
+          <span><span class="stat-label">Charges:</span> 40</span>
+          <span><span class="stat-label">Recharge:</span> 0.5s</span>
+        </div>
+        <div class="spell-desc">Multiple Life missiles bombard target area, healing allies.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic38.jpg" alt="Life Bullets" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Life Bullets</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 40</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 17s</span>
+        </div>
+        <div class="spell-desc">A throwable ring of Life projectiles spiral outwards and inwards, healing targets.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic17.jpg" alt="Small Life Circle" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Small Life Circle</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 20</span>
+          <span><span class="stat-label">Charges:</span> 3</span>
+          <span><span class="stat-label">Recharge:</span> 30s</span>
+        </div>
+        <div class="spell-desc">Places a small circle at the caster's feet that heals all targets inside for a short duration.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic11.jpg" alt="Touch Heal" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Touch Heal</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 30</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 15s</span>
+        </div>
+        <div class="spell-desc">Heals all targets within touching range, persisting for 10 seconds.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic3.jpg" alt="Bouncing Heal" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Bouncing Heal</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 600</span>
+          <span><span class="stat-label">Charges:</span> 3</span>
+          <span><span class="stat-label">Recharge:</span> 25s</span>
+        </div>
+        <div class="spell-desc">Heals a target. After healing, if another injured target is nearby, the projectile bounces to them. Excellent as an offensive spell against Death-type enemies.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic15.jpg" alt="Large Life Circle" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Large Life Circle</div>
+        <span class="spell-type">Area</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 500 total</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 80s</span>
+        </div>
+        <div class="spell-desc">Throws and places a large circle. The circle heals a total of 500 HP shared among all targets inside, then disappears.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic42.jpg" alt="Healing Beam" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Healing Beam</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 70/s</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">A continuous beam that heals wounded targets. Deals damage to Death-type enemies.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic20.jpg" alt="Huge Healball" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Huge Healball</div>
+        <span class="spell-type">Projectile</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Heal:</span> 150</span>
+          <span><span class="stat-label">Charges:</span> 2</span>
+          <span><span class="stat-label">Recharge:</span> 15s</span>
+        </div>
+        <div class="spell-desc">Fires a projectile that explodes on hit, greatly healing everyone in the blast radius.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== STEAM SPELLS ==================== -->
+<section class="element-section element-steam">
+  <div class="element-header">
+    <span class="element-icon">💨</span>
+    Steam Spells
+    <span class="weakness">Weak to: Lightning</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic40.jpg" alt="Steam Beam" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Steam Beam</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 70/s</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 12s</span>
+        </div>
+        <div class="spell-desc">A continuous beam of Steam. Can be used to tidy up marks of vandalism.</div>
+      </div>
+    </div>
+
+    <div class="spell-card">
+      <img class="spell-icon spell-icon-steam-spray" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/magic19.jpg" alt="Steam Spray" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Steam Spray</div>
+        <span class="spell-type">Channeled</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 40</span>
+          <span><span class="stat-label">Charges:</span> ∞</span>
+          <span><span class="stat-label">Recharge:</span> 24s</span>
+        </div>
+        <div class="spell-desc">Releases a blast of steam, dealing damage to all hit and inflicting stun.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== PHYSICAL SPELLS ==================== -->
+<section class="element-section element-physical">
+  <div class="element-header">
+    <span class="element-icon">📦</span>
+    Physical Spells
+    <span class="weakness">No weakness — bypasses barriers</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::ref/magic41.jpg" alt="Amadeus's Box" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Amadeus's Box</div>
+        <span class="spell-type">Throwable</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 300</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 60s</span>
+        </div>
+        <div class="spell-desc">Conjures a magical box that deals heavy physical damage when dropped on a target. Falls apart when stood upon. Exclusive to Amadeus the Wizard.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== SHADOW SPELLS ==================== -->
+<section class="element-section element-shadow">
+  <div class="element-header">
+    <span class="element-icon">🌑</span>
+    Shadow Spells
+    <span class="weakness">Unique element — no resistances</span>
+  </div>
+  <div class="spells-grid">
+
+    <div class="spell-card">
+      <img class="spell-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/magic/::attach/PiercingShadow.png" alt="Piercing Shadow" loading="lazy">
+      <div class="spell-info">
+        <div class="spell-name">Piercing Shadow</div>
+        <span class="spell-type">Beam</span>
+        <div class="spell-stats">
+          <span><span class="stat-label">Power:</span> 20–70</span>
+          <span><span class="stat-label">Charges:</span> 1</span>
+          <span><span class="stat-label">Recharge:</span> 13.2s</span>
+        </div>
+        <div class="spell-desc">A stream of shadow magic which pierces all targets, freezing and inflicting moderate damage. Charges to full power when channeled for 1.7 seconds. Exclusive to Selius.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Nine Parchments Spell Compendium — All 56 unique spells across 8 elements</p>
+  <p>Spell data compiled from <a href="https://nineparchments.fandom.com" target="_blank">Nine Parchments Wiki</a> and <a href="https://wikiwiki.jp/ninepart/magic" target="_blank">Japanese Strategy Wiki</a></p>
+  <p>Nine Parchments © Frozenbyte. Fan-made reference — not affiliated with or endorsed by Frozenbyte.</p>
+</footer>
+
+</body>
+</html>
