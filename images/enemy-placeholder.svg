@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <radialGradient id="enemyBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3a1c1c"/>
+      <stop offset="100%" stop-color="#1a0a0a"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="16" fill="url(#enemyBg)"/>
+  <g transform="translate(64,64)">
+    <!-- Skull-like shape -->
+    <ellipse cx="0" cy="-8" rx="24" ry="28" fill="#4a3030" stroke="#6a4040" stroke-width="1.5"/>
+    <!-- Eyes -->
+    <ellipse cx="-10" cy="-14" rx="7" ry="9" fill="#1a0a0a"/>
+    <ellipse cx="10" cy="-14" rx="7" ry="9" fill="#1a0a0a"/>
+    <!-- Eye glow -->
+    <ellipse cx="-10" cy="-14" rx="3" ry="4" fill="#c0392b" opacity="0.8"/>
+    <ellipse cx="10" cy="-14" rx="3" ry="4" fill="#c0392b" opacity="0.8"/>
+    <!-- Nose -->
+    <path d="M -3,-2 L 0,2 L 3,-2 Z" fill="#1a0a0a"/>
+    <!-- Teeth -->
+    <rect x="-12" y="8" width="4" height="8" rx="1" fill="#4a3030" stroke="#6a4040" stroke-width="0.5"/>
+    <rect x="-4" y="8" width="4" height="10" rx="1" fill="#4a3030" stroke="#6a4040" stroke-width="0.5"/>
+    <rect x="4" y="8" width="4" height="10" rx="1" fill="#4a3030" stroke="#6a4040" stroke-width="0.5"/>
+    <rect x="12" y="8" width="4" height="8" rx="1" fill="#4a3030" stroke="#6a4040" stroke-width="0.5"/>
+    <!-- Jaw line -->
+    <path d="M -20,16 Q 0,22 20,16" stroke="#6a4040" stroke-width="1" fill="none"/>
+    <!-- Horns -->
+    <path d="M -18,-30 L -22,-42 L -12,-34 Z" fill="#6a4040" stroke="#8a5a5a" stroke-width="0.5"/>
+    <path d="M 18,-30 L 22,-42 L 12,-34 Z" fill="#6a4040" stroke="#8a5a5a" stroke-width="0.5"/>
+  </g>
+</svg>

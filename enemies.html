@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nine Parchments — Enemy Compendium</title>
+<style>
+  :root {
+    --fire: #e74c3c;
+    --fire-bg: #fdf2f0;
+    --fire-border: #f5b7b1;
+    --ice: #3498db;
+    --ice-bg: #ebf5fb;
+    --ice-border: #aed6f1;
+    --lightning: #f39c12;
+    --lightning-bg: #fef9e7;
+    --lightning-border: #f9e79f;
+    --death: #8e44ad;
+    --death-bg: #f5eef8;
+    --death-border: #d2b4de;
+    --life: #27ae60;
+    --life-bg: #eafaf1;
+    --life-border: #a9dfbf;
+    --steam: #7f8c8d;
+    --steam-bg: #f2f3f4;
+    --steam-border: #d5d8dc;
+    --physical: #a0522d;
+    --physical-bg: #faebd7;
+    --physical-border: #deb887;
+    --shadow: #2c3e50;
+    --shadow-bg: #eaecee;
+    --shadow-border: #bdc3c7;
+    --all: #95a5a6;
+    --all-bg: #f4f6f7;
+    --all-border: #bdc3c7;
+    --none: #999;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #f8f9fa;
+    color: #2c3e50;
+    line-height: 1.4;
+  }
+
+  .page-header {
+    text-align: center;
+    padding: 30px 20px 20px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    color: #fff;
+    border-bottom: 4px solid #e94560;
+  }
+
+  .page-header h1 {
+    font-size: 2.4em;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .page-header h1 span { color: #e94560; }
+
+  .page-header .subtitle {
+    font-size: 1em;
+    opacity: 0.8;
+    font-style: italic;
+  }
+
+  .page-header .flavor {
+    font-size: 0.85em;
+    opacity: 0.6;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .family-section {
+    padding: 16px 20px 8px;
+    page-break-inside: avoid;
+  }
+
+  .family-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 1.3em;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: #fff;
+    color: #2c3e50;
+    border: 1px solid #ddd;
+  }
+
+  .family-header .family-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7em;
+    color: #fff;
+    flex-shrink: 0;
+    background: #2c3e50;
+  }
+
+  .family-header .count {
+    font-size: 0.65em;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-left: auto;
+  }
+
+  .enemies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .enemies-grid.narrow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .enemies-grid.narrow .enemy-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .enemies-grid.narrow .enemy-icon {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .enemies-grid.narrow .enemy-badges {
+    justify-content: center;
+  }
+
+  .enemies-grid.wide {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .enemy-card {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid;
+    page-break-inside: avoid;
+    background: #fff;
+  }
+
+  .enemy-card .enemy-icon {
+    width: 220px;
+    height: 126px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #f0f0f0;
+    flex-shrink: 0;
+    image-rendering: auto;
+  }
+
+  .enemy-card .enemy-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .enemy-card .enemy-name {
+    font-size: 0.92em;
+    font-weight: 700;
+    margin-bottom: 3px;
+    line-height: 1.2;
+  }
+
+  .enemy-card .enemy-badges {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 4px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 0.65em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    color: #fff;
+  }
+
+  .badge-basic { background: #7f8c8d; }
+  .badge-miniboss { background: #e67e22; }
+  .badge-boss { background: #c0392b; }
+
+  .element-tag {
+    font-size: 0.65em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    color: #fff;
+  }
+
+  .element-fire { background: var(--fire); }
+  .element-ice { background: var(--ice); }
+  .element-lightning { background: var(--lightning); }
+  .element-death { background: var(--death); }
+  .element-life { background: var(--life); }
+  .element-steam { background: var(--steam); }
+  .element-all { background: var(--all); }
+
+  .enemy-card .enemy-desc {
+    font-size: 0.72em;
+    font-style: italic;
+    color: #666;
+    line-height: 1.3;
+  }
+
+  /* Section color themes based on predominant element */
+  .section-fire .family-header { background: var(--fire-bg); color: var(--fire); border-color: var(--fire-border); }
+  .section-fire .family-icon { background: var(--fire); }
+  .section-fire .enemy-card { border-color: var(--fire-border); }
+  .section-fire .enemy-name { color: var(--fire); }
+
+  .section-ice .family-header { background: var(--ice-bg); color: var(--ice); border-color: var(--ice-border); }
+  .section-ice .family-icon { background: var(--ice); }
+  .section-ice .enemy-card { border-color: var(--ice-border); }
+  .section-ice .enemy-name { color: var(--ice); }
+
+  .section-lightning .family-header { background: var(--lightning-bg); color: var(--lightning); border-color: var(--lightning-border); }
+  .section-lightning .family-icon { background: var(--lightning); }
+  .section-lightning .enemy-card { border-color: var(--lightning-border); }
+  .section-lightning .enemy-name { color: #d68910; }
+
+  .section-death .family-header { background: var(--death-bg); color: var(--death); border-color: var(--death-border); }
+  .section-death .family-icon { background: var(--death); }
+  .section-death .enemy-card { border-color: var(--death-border); }
+  .section-death .enemy-name { color: var(--death); }
+
+  .section-life .family-header { background: var(--life-bg); color: var(--life); border-color: var(--life-border); }
+  .section-life .family-icon { background: var(--life); }
+  .section-life .enemy-card { border-color: var(--life-border); }
+  .section-life .enemy-name { color: var(--life); }
+
+  .section-steam .family-header { background: var(--steam-bg); color: var(--steam); border-color: var(--steam-border); }
+  .section-steam .family-icon { background: var(--steam); }
+  .section-steam .enemy-card { border-color: var(--steam-border); }
+  .section-steam .enemy-name { color: var(--steam); }
+
+  .section-neutral .family-header { background: var(--shadow-bg); color: var(--shadow); border-color: var(--shadow-border); }
+  .section-neutral .family-icon { background: var(--shadow); }
+  .section-neutral .enemy-card { border-color: var(--shadow-border); }
+  .section-neutral .enemy-name { color: var(--shadow); }
+
+  .section-all .family-header { background: var(--all-bg); color: var(--all); border-color: var(--all-border); }
+  .section-all .family-icon { background: var(--all); }
+  .section-all .enemy-card { border-color: var(--all-border); }
+  .section-all .enemy-name { color: var(--all); }
+
+  .section-miniboss .family-header { background: #fef5e7; color: #d68910; border-color: #f9e79f; }
+  .section-miniboss .family-icon { background: #e67e22; }
+  .section-miniboss .enemy-card { border-color: #f9e79f; }
+  .section-miniboss .enemy-name { color: #d68910; }
+
+  .section-boss .family-header { background: #fdedec; color: #c0392b; border-color: #f5b7b1; }
+  .section-boss .family-icon { background: #c0392b; }
+  .section-boss .enemy-card { border-color: #f5b7b1; }
+  .section-boss .enemy-name { color: #c0392b; }
+
+  /* Legend / key */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    padding: 14px 20px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.8em;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Print styles */
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+    .enemies-grid.narrow .enemy-card {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .enemies-grid.narrow .enemy-icon {
+    width: 100%;
+    height: auto;
+    max-height: 160px;
+    aspect-ratio: 16 / 9;
+  }
+
+  @media print@media print {
+    body { background: #fff; font-size: 9pt; }
+    .page-header {
+      background: #1a1a2e !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      padding: 15px 10px 10px;
+    }
+    .page-header h1 { font-size: 1.8em; }
+    .family-section { padding: 8px 5px 4px; }
+    .family-header { padding: 5px 10px; font-size: 1.1em; margin-bottom: 6px; }
+    .enemies-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .enemies-grid.narrow { grid-template-columns: repeat(2, 1fr); }
+    .enemy-card { padding: 6px; gap: 7px; }
+    .enemy-card .enemy-icon { width: 180px; height: 103px; }
+    .enemy-card .enemy-name { font-size: 0.82em; }
+    .enemy-card .enemy-desc { font-size: 0.65em; }
+    .enemy-card .badge { font-size: 0.55em; }
+    .enemy-card .element-tag { font-size: 0.55em; }
+    .legend { padding: 8px 10px; }
+    .no-print { display: none; }
+
+    .family-header, .family-icon, .badge, .element-tag, .legend-dot {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .enemy-card {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  /* Screen-only controls */
+  .controls {
+    text-align: center;
+    padding: 12px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+
+  .controls button {
+    padding: 8px 20px;
+    margin: 0 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+  }
+
+  .controls button:hover {
+    background: #f0f0f0;
+    border-color: #999;
+  }
+
+  .controls button.primary {
+    background: #e94560;
+    color: #fff;
+    border-color: #e94560;
+  }
+
+  .controls button.primary:hover {
+    background: #c0392b;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.75em;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+
+  .footer a { color: #e94560; text-decoration: none; }
+
+  /* Element weakness/resist legend */
+  .element-relations {
+    text-align: center;
+    padding: 8px 20px;
+    font-size: 0.75em;
+    color: #777;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+  }
+  .element-relations strong { color: #555; }
+</style>
+</head>
+<body>
+
+<div class="controls no-print">
+  <button class="primary" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  <button onclick="document.body.classList.toggle('compact')">Toggle Compact Mode</button>
+</div>
+
+<header class="page-header">
+  <h1>Nine Parchments — <span>Enemy Compendium</span></h1>
+  <div class="subtitle">Every Enemy from Frozenbyte's Nine Parchments</div>
+  <div class="flavor">"Every creature corrupted by spilled magic is a testament to our carelessness." — Professor Butternut</div>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-dot" style="background:var(--fire)"></span> Fire</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--ice)"></span> Ice</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--lightning)"></span> Lightning</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--death)"></span> Death</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--life)"></span> Life</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--steam)"></span> Steam</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--all)"></span> All Elements</div>
+  <div class="legend-item"><span class="legend-dot" style="background:var(--none);border:1px solid #ccc"></span> None</div>
+</div>
+
+<div class="element-relations">
+  <strong>Element Relations:</strong>
+  Fire ↔ Ice (weak) &nbsp;·&nbsp; Lightning ↔ Steam (weak) &nbsp;·&nbsp; Life ↔ Death (weak) &nbsp;·&nbsp; All = weak to everything
+</div>
+
+<!-- ==================== BEASTS ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">👹</span>
+    Beasts
+    <span class="count">26 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Vile Beast -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy001.jpg" alt="Vile Beast" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Vile Beast</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">A slender horned monster, first discovered after the magic waste incident. Attacks by pouncing, capturing prey with needle-like claws.</div>
+      </div>
+    </div>
+
+    <!-- Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy016.jpg" alt="Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">A 7-colored beast related to the Vile Beast. Beautiful but deadly, wielding elemental magic. Forms hierarchical packs of magic-corrupted beasts.</div>
+      </div>
+    </div>
+
+    <!-- Fire Seer (Fire Ciar) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy017.jpg" alt="Fire Seer" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Seer</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast is a close relative of the Vile Beast. Eye-catching appearance but a ferocious monster wielding powerful fire magic. This type wields fire magic.</div>
+      </div>
+    </div>
+
+    <!-- Fire Beam Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy018.jpg" alt="Fire Beam Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Beam Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires a fire beam.</div>
+      </div>
+    </div>
+
+    <!-- Fire Bolt Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy019.jpg" alt="Fire Bolt Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Bolt Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires fire magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Ice Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy020.jpg" alt="Ice Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that wields ice magic.</div>
+      </div>
+    </div>
+
+    <!-- Ice Beam Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy021.jpg" alt="Ice Beam Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Beam Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires an ice beam.</div>
+      </div>
+    </div>
+
+    <!-- Ice Bolt Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy022.jpg" alt="Ice Bolt Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Bolt Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires ice magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy023.jpg" alt="Thunder Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that wields lightning magic.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Beam Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy024.jpg" alt="Thunder Beam Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Beam Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires a lightning beam.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Bolt Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy025.jpg" alt="Thunder Bolt Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Bolt Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires lightning magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Death Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy026.jpg" alt="Death Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that wields death magic.</div>
+      </div>
+    </div>
+
+    <!-- Death Beam Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy027.jpg" alt="Death Beam Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Beam Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires a death beam.</div>
+      </div>
+    </div>
+
+    <!-- Death Bolt Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy028.jpg" alt="Death Bolt Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Bolt Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires death magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Element Beam Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy029.jpg" alt="Element Beam Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Element Beam Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires beams of all elements.</div>
+      </div>
+    </div>
+
+    <!-- Element Bolt Ciar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy030.jpg" alt="Element Bolt Ciar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Element Bolt Ciar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">A Ciar Beast that fires magic bolts of various elements.</div>
+      </div>
+    </div>
+
+    <!-- Brawny -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy064.jpg" alt="Brawny" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Brawny</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Believed to be the result of ordinary forest bears being exposed to evil magic. Unlike bears, Brawny usually walk on two legs and crush oncoming opponents with their forelegs.</div>
+      </div>
+    </div>    <!-- Brawny (Ice) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy065.jpg" alt="Brawny (Ice)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Brawny (Ice)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A powerful Brawny variant wielding ice magic.</div>
+      </div>
+    </div>
+
+    <!-- Brawny (Thunder) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy066.jpg" alt="Brawny (Thunder)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Brawny (Thunder)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">A powerful Brawny variant wielding thunder magic.</div>
+      </div>
+    </div>
+
+    <!-- Brawny (Death) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy067.jpg" alt="Brawny (Death)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Brawny (Death)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">A powerful Brawny variant wielding death magic.</div>
+      </div>
+    </div>
+
+    <!-- Brawny (Element) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy068.jpg" alt="Brawny (Element)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Brawny (Element)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">A powerful Brawny variant wielding all elements.</div>
+      </div>
+    </div>
+
+
+
+    <!-- Guardbeast -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy059.jpg" alt="Guardbeast" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Guardbeast</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Born with hard, highly defensive skin. They can hold up parts of it like a shield to deflect magic and arrows. Slow-moving, but their blunt pincers have high lethality in close combat.</div>
+      </div>
+    </div>
+
+    <!-- Fire Guard -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy060.jpg" alt="Fire Guard" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Guard</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Tainted with fire element. Fires fire-element missiles at enemies.</div>
+      </div>
+    </div>
+
+    <!-- Ice Guard -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy061.jpg" alt="Ice Guard" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Guard</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Tainted with ice element. Fires ice-element missiles at enemies.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Guard -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy062.jpg" alt="Thunder Guard" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Guard</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Tainted with lightning element. Fires lightning-element missiles at enemies.</div>
+      </div>
+    </div>
+
+    <!-- Death Guard -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy063.jpg" alt="Death Guard" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Guard</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Tainted with death element. Fires death-element missiles at enemies.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== HEALERS ==================== -->
+<section class="family-section section-life">
+  <div class="family-header">
+    <span class="family-icon">💚</span>
+    Healers
+    <span class="count">2 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Healer -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy069.jpg" alt="Healer" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Healer</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-life">Life</span>
+        </div>
+        <div class="enemy-desc">Easily recognized by their green skin. They don't participate directly in combat and focus on healing their allies.</div>
+      </div>
+    </div>
+
+    <!-- Beam Healer -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy070.jpg" alt="Beam Healer" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Beam Healer</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-life">Life</span>
+        </div>
+        <div class="enemy-desc">Uses beam-type magic for healing their allies.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== HOGS ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🐗</span>
+    Hogs
+    <span class="count">5 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Hog -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy002.jpg" alt="Hog" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Hog</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">The magic waste incident turned boars into fierce, giant carnivorous animals. Tusks are used for intimidation, repelling attackers, and digging up food. Very good runners. Normal Hogs have 3 pairs of tusks.</div>
+      </div>
+    </div>
+
+    <!-- Fire Hog -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy003.jpg" alt="Fire Hog" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Hog</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Same as Hog. Fire Hogs leave a fire trail where they pass.</div>
+      </div>
+    </div>
+
+    <!-- Ice Hog -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy004.jpg" alt="Ice Hog" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Hog</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Same as Hog. Ice Hogs leave an ice trail where they pass.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Hog -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy005.jpg" alt="Thunder Hog" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Hog</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Same as Hog. Thunder Hogs leave a lightning trail where they pass.</div>
+      </div>
+    </div>
+
+    <!-- Death Hog -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy006.jpg" alt="Death Hog" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Hog</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Same as Hog. Death Hogs leave a death trail where they pass.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== SCALEFIENDS ==================== -->
+<section class="family-section section-fire">
+  <div class="family-header">
+    <span class="family-icon">🦎</span>
+    Scalefiends
+    <span class="count">4 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Fire Scalefiend -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy007.jpg" alt="Fire Scalefiend" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Scalefiend</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Lizard-like social animals. They topple and devour prey with powerful forelegs. Their fog breath is their signature attack. Fire Scalefiends breathe fire-element fog and leave a fire trail.</div>
+      </div>
+    </div>
+
+    <!-- Ice Scalefiend -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy008.jpg" alt="Ice Scalefiend" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Scalefiend</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Breathe ice-element fog and leave an ice trail.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Scalefiend -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy009.jpg" alt="Thunder Scalefiend" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Scalefiend</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Breathe lightning-element fog and leave a lightning trail.</div>
+      </div>
+    </div>
+
+    <!-- Death Scalefiend -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy010.jpg" alt="Death Scalefiend" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Scalefiend</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Breathe death-element fog and leave a death trail.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== RAPTORS ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🦖</span>
+    Raptors
+    <span class="count">5 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Raptor -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy011.jpg" alt="Raptor" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Raptor</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">A bipedal carnivore. Pounces on prey and pins them down with its body weight to capture them. Normal Raptors have sharp teeth and a sandy, pale tan body.</div>
+      </div>
+    </div>
+
+    <!-- Fire Raptor -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy012.jpg" alt="Fire Raptor" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Raptor</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Emits a dangerous fire aura.</div>
+      </div>
+    </div>
+
+    <!-- Ice Raptor -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy013.jpg" alt="Ice Raptor" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Raptor</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Emits a dangerous ice aura.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Raptor -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy014.jpg" alt="Thunder Raptor" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Raptor</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Emits a dangerous lightning aura.</div>
+      </div>
+    </div>
+
+    <!-- Death Raptor -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy015.jpg" alt="Death Raptor" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Raptor</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Emits a dangerous death aura.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== INSECTS ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🪲</span>
+    Insects
+    <span class="count">6 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Forkbeetle -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy033.jpg" alt="Forkbeetle" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Forkbeetle</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">An unnaturally large insect that attacks everything in sight. Characterized by a hard shell and large mandibles, with a self-destructive tendency to explode on contact.</div>
+      </div>
+    </div>
+
+    <!-- Fire Beetle -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy034.jpg" alt="Fire Beetle" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Beetle</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Tainted with fire element. Explodes on contact.</div>
+      </div>
+    </div>
+
+    <!-- Ice Beetle -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy035.jpg" alt="Ice Beetle" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Beetle</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Tainted with ice element. Explodes on contact.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Beetle -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy036.jpg" alt="Thunder Beetle" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Beetle</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Tainted with lightning element. Explodes on contact.</div>
+      </div>
+    </div>
+
+    <!-- Death Beetle -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy037.jpg" alt="Death Beetle" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Beetle</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Tainted with death element. Explodes on contact.</div>
+      </div>
+    </div>
+    <!-- Beetle Variant -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy038.jpg" alt="Beetle Variant" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Beetle Variant</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">An unnaturally large insect that attacks everything in sight. Hard shell and powerful jaws, with self-destructive tendencies.</div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ==================== DARTS ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🦗</span>
+    Darts
+    <span class="count">19 enemies</span>
+  </div>
+  <div class="enemies-grid wide">
+
+    <!-- Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy039.jpg" alt="Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Named for its swift movement. A bony body with two pairs of wings, and scythe-like arms that are extremely sharp and can inflict deep wounds.</div>
+      </div>
+    </div>
+
+    <!-- Magic Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy040.png" alt="Magic Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Magic Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Can also wield magic.</div>
+      </div>
+    </div>
+
+    <!-- Fire Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy041.jpg" alt="Fire Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Wields fire magic.</div>
+      </div>
+    </div>
+
+    <!-- Area Fire Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy042.jpg" alt="Area Fire Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Area Fire Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Unleashes fire magic area attacks.</div>
+      </div>
+    </div>
+
+    <!-- Fire Beam Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy043.jpg" alt="Fire Beam Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Beam Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Fires a fire beam.</div>
+      </div>
+    </div>
+
+    <!-- Fire Bolt Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy044.jpg" alt="Fire Bolt Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Bolt Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Fires fire magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Ice Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy045.jpg" alt="Ice Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Wields ice magic.</div>
+      </div>
+    </div>
+
+    <!-- Ice Beam Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy046.jpg" alt="Ice Beam Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Beam Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Fires an ice beam.</div>
+      </div>
+    </div>
+
+    <!-- Ice Bolt Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy047.jpg" alt="Ice Bolt Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Bolt Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Fires ice magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy048.jpg" alt="Thunder Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Wields lightning magic.</div>
+      </div>
+    </div>
+
+    <!-- Area Thunder Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy049.png" alt="Area Thunder Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Area Thunder Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Unleashes lightning magic area attacks.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Beam Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy050.jpg" alt="Thunder Beam Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Beam Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Fires a lightning beam.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Bolt Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy051.jpg" alt="Thunder Bolt Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Bolt Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Fires lightning magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Death Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy052.jpg" alt="Death Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Wields death magic.</div>
+      </div>
+    </div>
+
+    <!-- Area Death Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy053.jpg" alt="Area Death Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Area Death Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Unleashes death magic area attacks.</div>
+      </div>
+    </div>
+
+    <!-- Death Beam Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="https://cdn.wikiwiki.jp/to/w/ninepart/enemy/::attach/enemy054.jpg" alt="Death Beam Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Beam Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Fires a death beam.</div>
+      </div>
+    </div>
+
+    <!-- Death Bolt Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy055.jpg" alt="Death Bolt Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Bolt Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Fires death magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Element Beam Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy056.jpg" alt="Element Beam Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Element Beam Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">Fires beams of all elements.</div>
+      </div>
+    </div>
+
+    <!-- Element Bolt Dart -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy057.jpg" alt="Element Bolt Dart" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Element Bolt Dart</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">Fires magic bolts of all elements.</div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+</section>
+
+<!-- ==================== FLORA ==================== -->
+<section class="family-section section-fire">
+  <div class="family-header">
+    <span class="family-icon">🌺</span>
+    Flora
+    <span class="count">5 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Fire Spitter -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy076.jpg" alt="Fire Spitter" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Spitter</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Spitter Flowers boast overwhelming beauty with their dangerous charm. Vibrant petals contrast with eerie skull-shaped receptacles. Fire Spitters fire fire orbs.</div>
+      </div>
+    </div>
+
+    <!-- Ice Spitter -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy077.jpg" alt="Ice Spitter" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Spitter</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Fires ice-element magic bolts.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Spitter -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy078.jpg" alt="Thunder Spitter" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Spitter</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Fires lightning.</div>
+      </div>
+    </div>
+
+    <!-- Death Spitter -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy079.jpg" alt="Death Spitter" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Spitter</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Fires death-element magic bolts.</div>
+      </div>
+    </div>
+
+  </div>
+    <!-- Steam Spitter -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy058.jpg" alt="Steam Spitter" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Steam Spitter</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-steam">Steam</span>
+        </div>
+        <div class="enemy-desc">Spitter Flowers boast overwhelming beauty with their dangerous charm. Steam Spitters fire steam orbs.</div>
+      </div>
+    </div>
+
+</section>
+
+<!-- ==================== AVIAN ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🦅</span>
+    Avian
+    <span class="count">10 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Pinion -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy080.jpg" alt="Pinion" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Pinion</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Evolved from carnivorous seabirds contaminated by magic waste. Usually solitary but often seen in groups. Prefers hunting in open terrain. Takes down animals of its own weight from the air. Normal Pinions have a gray body with two horns.</div>
+      </div>
+    </div>
+
+    <!-- Fire Pinion -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy081.jpg" alt="Fire Pinion" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Pinion</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Can breathe short bursts of fire.</div>
+      </div>
+    </div>
+
+    <!-- Ice Pinion -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy082.jpg" alt="Ice Pinion" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Pinion</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Can breathe short bursts of ice.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Pinion -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy083.jpg" alt="Thunder Pinion" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Pinion</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Can breathe short bursts of lightning.</div>
+      </div>
+    </div>
+
+    <!-- Death Pinion -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy084.jpg" alt="Death Pinion" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Death Pinion</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Can breathe short bursts of death.</div>
+      </div>
+    </div>
+    <!-- Pinion (Element Beam) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy071.jpg" alt="Pinion (Element Beam)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Pinion (Element Beam)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">A Pinion variant firing elemental beams.</div>
+      </div>
+    </div>
+
+    <!-- Pinion (Element Bolt) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy072.jpg" alt="Pinion (Element Bolt)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Pinion (Element Bolt)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">A Pinion variant firing elemental bolts.</div>
+      </div>
+    </div>
+
+    <!-- Pinion (Area Fire) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy073.jpg" alt="Pinion (Area Fire)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Pinion (Area Fire)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">A Pinion variant with area fire attacks.</div>
+      </div>
+    </div>
+
+    <!-- Pinion (Area Ice) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy074.jpg" alt="Pinion (Area Ice)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Pinion (Area Ice)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A Pinion variant with area ice attacks.</div>
+      </div>
+    </div>
+
+    <!-- Pinion (Area Thunder) -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy075.jpg" alt="Pinion (Area Thunder)" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Pinion (Area Thunder)</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">A Pinion variant with area thunder attacks.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== SHIVERS ==================== -->
+<section class="family-section section-ice">
+  <div class="family-header">
+    <span class="family-icon">❄️</span>
+    Shivers
+    <span class="count">4 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Ice Shiver -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy086.jpg" alt="Ice Shiver" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Ice Shiver</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Shivers inhabit the Snowdale Hills. Their true nature remains unexplained — speculated to be severed heads from other monsters, or composed of various animal body parts. Ice Shivers explode on contact.</div>
+      </div>
+    </div>
+
+    <!-- Thunder Shiver -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy087.jpg" alt="Thunder Shiver" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Thunder Shiver</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-lightning">Lightning</span>
+        </div>
+        <div class="enemy-desc">Fires lightning.</div>
+      </div>
+    </div>
+
+    <!-- Fire Shiver -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy088.jpg" alt="Fire Shiver" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Fire Shiver</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-fire">Fire</span>
+        </div>
+        <div class="enemy-desc">Fires circular fire waves around themselves.</div>
+      </div>
+    </div>
+
+    <!-- Steam Shiver -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy089.jpg" alt="Steam Shiver" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Steam Shiver</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-steam">Steam</span>
+        </div>
+        <div class="enemy-desc">Explodes on contact.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== REPTILES ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🐍</span>
+    Reptiles
+    <span class="count">3 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Shellbeast -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy091.jpg" alt="Shellbeast" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Shellbeast</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Believed to be a mutated giant turtle, with a bony shell as its most prominent feature. Primarily feeds on fish, but many accounts describe them attacking humans with powerful forelegs.</div>
+      </div>
+    </div>
+
+    <!-- Shore Snake -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy094.png" alt="Shore Snake" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Shore Snake</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Exposure to magic toxins transformed them into cunning predators. They lurk in ambush, pouncing on prey and crushing them with their powerful bodies. Shore Snakes live near water — streams, lakes, and the sea.</div>
+      </div>
+    </div>
+
+    <!-- Highland Snake -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy095.png" alt="Highland Snake" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Highland Snake</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">Prefer humid, cool mountainous areas, often found on rocky surfaces and steep ravines.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== REMNANTS ==================== -->
+<section class="family-section section-death">
+  <div class="family-header">
+    <span class="family-icon">👻</span>
+    Remnants
+    <span class="count">3 enemies</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Hex Remnant -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy096.png" alt="Hex Remnant" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Hex Remnant</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Old furniture and junk from the Astral Academy that gained life through magic. Found in unused areas of the Academy, somehow bound to the building and unable to leave.</div>
+      </div>
+    </div>
+
+    <!-- Cursed Remnant -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy096.png" alt="Cursed Remnant" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Cursed Remnant</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">Old furniture and junk from the Astral Academy that gained life through magic.</div>
+      </div>
+    </div>
+
+    <!-- Remnant Mage -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy096.png" alt="Remnant Mage" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Remnant Mage</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+          <span class="element-tag element-death">Death</span>
+        </div>
+        <div class="enemy-desc">A Remnant that wields magic.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== GIANT RAT ==================== -->
+<section class="family-section section-neutral">
+  <div class="family-header">
+    <span class="family-icon">🐀</span>
+    Giant Rat
+    <span class="count">1 enemy</span>
+  </div>
+  <div class="enemies-grid">
+
+    <!-- Giant Rat -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy-placeholder.svg" alt="Giant Rat" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Giant Rat</div>
+        <div class="enemy-badges">
+          <span class="badge badge-basic">Basic</span>
+        </div>
+        <div class="enemy-desc">A giant rat corrupted by magic waste. Details scarce, but its size alone makes it a threat.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== MINIBOSSES ==================== -->
+<section class="family-section section-miniboss">
+  <div class="family-header">
+    <span class="family-icon">⚔️</span>
+    Minibosses
+    <span class="count">5 enemies</span>
+  </div>
+  <div class="enemies-grid narrow">
+
+    <!-- Shaman -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy-placeholder.svg" alt="Shaman" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Shaman</div>
+        <div class="enemy-badges">
+          <span class="badge badge-miniboss">Miniboss</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">A formidable miniboss wielding all elements. A dangerous arcane practitioner.</div>
+      </div>
+    </div>
+
+    <!-- Berg -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy-placeholder.svg" alt="Berg" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Berg</div>
+        <div class="enemy-badges">
+          <span class="badge badge-miniboss">Miniboss</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A miniboss enemy wielding ice magic.</div>
+      </div>
+    </div>
+
+    <!-- Manglefist -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy-placeholder.svg" alt="Manglefist" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Manglefist</div>
+        <div class="enemy-badges">
+          <span class="badge badge-miniboss">Miniboss</span>
+        </div>
+        <div class="enemy-desc">A powerful miniboss enemy.</div>
+      </div>
+    </div>
+
+    <!-- Rimecleave -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/rimecleave.png" alt="Rimecleave" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Rimecleave</div>
+        <div class="enemy-badges">
+          <span class="badge badge-miniboss">Miniboss</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">A powerful miniboss enemy wielding ice magic.</div>
+      </div>
+    </div>
+
+    <!-- Silk Tree Sentry -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy-placeholder.svg" alt="Silk Tree Sentry" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Silk Tree Sentry</div>
+        <div class="enemy-badges">
+          <span class="badge badge-miniboss">Miniboss</span>
+          <span class="element-tag element-life">Life</span>
+        </div>
+        <div class="enemy-desc">A miniboss enemy wielding life magic.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== BOSSES ==================== -->
+<section class="family-section section-boss">
+  <div class="family-header">
+    <span class="family-icon">👑</span>
+    Bosses
+    <span class="count">8 enemies</span>
+  </div>
+  <div class="enemies-grid narrow">
+
+    <!-- The Treasure Mantis -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy097.png" alt="The Treasure Mantis" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">The Treasure Mantis</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 4</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 4. A fearsome mantis guardian of untold treasure.</div>
+      </div>
+    </div>
+
+    <!-- The Hog-Mar -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/stage08_hogmar.jpg" alt="The Hog-Mar" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">The Hog-Mar</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 8</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 8. A corrupted hog wielding all elements.</div>
+      </div>
+    </div>
+
+    <!-- Icebeak the Unkind -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy098.png" alt="Icebeak the Unkind" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Icebeak the Unkind</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 12</span>
+          <span class="element-tag element-ice">Ice</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 12. A merciless ice-wielding boss.</div>
+      </div>
+    </div>
+
+    <!-- The Glacial Collection -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/stage16_glacial.jpg" alt="The Glacial Collection" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">The Glacial Collection</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 16</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 16. A gauntlet featuring Manglefist, Rimecleave, and 2 Bergs.</div>
+      </div>
+    </div>
+
+    <!-- Silk Tree Guardian -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/stage20_guardian.jpg" alt="Silk Tree Guardian" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Silk Tree Guardian</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 20</span>
+          <span class="element-tag element-life">Life</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 20. A life-wielding guardian of the Silk Tree.</div>
+      </div>
+    </div>
+
+    <!-- The Reef Serpent -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy099.png" alt="The Reef Serpent" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">The Reef Serpent</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 24</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 24. A massive serpent lurking in the reef.</div>
+      </div>
+    </div>
+
+    <!-- The Chimera of Rage -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/enemy100.png" alt="The Chimera of Rage" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">The Chimera of Rage</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 28</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">Boss of Stage 28. A raging chimera wielding all elements.</div>
+      </div>
+    </div>
+
+    <!-- Anastasia the Lich -->
+    <div class="enemy-card">
+      <img class="enemy-icon" src="images/anastasia_the_lich.png" alt="Anastasia the Lich" loading="lazy">
+      <div class="enemy-info">
+        <div class="enemy-name">Anastasia the Lich</div>
+        <div class="enemy-badges">
+          <span class="badge badge-boss">Boss</span>
+          <span style="font-size:0.65em;color:#999;">Stage 32 · Final Boss</span>
+          <span class="element-tag element-all">All</span>
+        </div>
+        <div class="enemy-desc">The Final Boss of Stage 32. Anastasia the Lich, wielding all elements — the ultimate threat.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Nine Parchments Enemy Compendium — All 91+ enemies across 13 families</p>
+  <p>Enemy data compiled from <a href="https://nineparchments.fandom.com" target="_blank">Nine Parchments Wiki</a> and <a href="https://wikiwiki.jp/ninepart/enemy" target="_blank">Japanese Strategy Wiki</a></p>
+  <p>Nine Parchments © Frozenbyte. Fan-made reference — not affiliated with or endorsed by Frozenbyte.</p>
+</footer>
+
+</body>
+</html>
